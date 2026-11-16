@@ -1,6 +1,5 @@
 
-CREATE OR REPLACE FUNCTION onhand_qty(book books) 
-RETURNS integer 
+CREATE OR REPLACE FUNCTION onhand_qty(book books) RETURNS integer 
 LANGUAGE sql 
 STABLE 
 RETURN (
