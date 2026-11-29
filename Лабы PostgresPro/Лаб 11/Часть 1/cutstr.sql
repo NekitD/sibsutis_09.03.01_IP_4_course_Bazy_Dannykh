@@ -2,13 +2,10 @@ CREATE OR REPLACE FUNCTION cutstr(str text, len integer) RETURNS text
 AS $$
 BEGIN
     IF str IS NULL OR len IS NULL OR len <= 0 THEN
-
         RETURN str;
-
     END IF;
 
     IF LENGTH(str) <= len THEN
-
         RETURN str;
     END IF;
 
