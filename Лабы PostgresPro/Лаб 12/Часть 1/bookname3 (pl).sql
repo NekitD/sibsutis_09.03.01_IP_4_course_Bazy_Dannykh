@@ -4,7 +4,7 @@ STABLE
 AS $$
 DECLARE
     v_authors text;
-    v_count   integer;
+    v_count integer;
 BEGIN
     SELECT COUNT(*) INTO v_count FROM authorship WHERE book_id = p_book_id;
 
