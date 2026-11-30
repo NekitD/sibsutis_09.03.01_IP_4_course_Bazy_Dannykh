@@ -1,9 +1,7 @@
 CREATE OR REPLACE FUNCTION cutstrw(str text, len integer) RETURNS text
 AS $$
 DECLARE
-
-    cut_len integer;
-    
+    cut_len integer;   
 BEGIN
     IF str IS NULL OR len IS NULL OR len <= 0 THEN
         RETURN str;
