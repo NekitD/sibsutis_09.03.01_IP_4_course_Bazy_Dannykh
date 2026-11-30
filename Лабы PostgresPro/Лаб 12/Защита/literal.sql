@@ -5,7 +5,7 @@ AS $$
 DECLARE
     v_sql text;
 BEGIN
-    v_sql := 'SELECT book_id, title FROM books WHERE title = ''' || p_title || '''';
+    v_sql := 'SELECT book_id, title FROM books WHERE title = ' || p_title;
     RETURN QUERY EXECUTE v_sql;
 END
 $$;
