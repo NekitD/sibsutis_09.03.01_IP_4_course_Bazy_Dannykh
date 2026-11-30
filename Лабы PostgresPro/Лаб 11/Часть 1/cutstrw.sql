@@ -27,6 +27,6 @@ BEGIN
         RETURN LEFT(str, len - 3) || '...';
     END IF;
 
-    RETURN RTRIM(left(str, cut_len)) || '...';
+    RETURN RTRIM(LEFT(str, cut_len)) || '...';
 END
 $$ LANGUAGE plpgsql IMMUTABLE;
