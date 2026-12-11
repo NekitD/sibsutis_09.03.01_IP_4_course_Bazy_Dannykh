@@ -1,0 +1,44 @@
+
+student=# CREATE ROLE employee LOGIN PASSWORD 'employee';
+CREATE ROLE
+student=# CREATE ROLE buyer LOGIN PASSWORD 'buyer';
+CREATE ROLE
+student=# \du
+                             List of roles
+ Role name |                         Attributes                         
+-----------+------------------------------------------------------------
+ buyer     | 
+ employee  | 
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
+ student   | Superuser
+
+student=# REVOKE CONNECT ON DATABASE bookstore FROM public;
+REVOKE
+student=# REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA bookstore FROM public;
+REVOKE
+student=# GRANT CONNECT ON DATABASE bookstore TO employee, buyer;
+GRANT
+student=# GRANT USAGE ON SCHEMA bookstore TO employee, buyer;
+GRANT
+student=# GRANT SELECT ON catalog_v TO employee, buyer;
+ERROR:  relation "catalog_v" does not exist
+student=# \c bookstore
+You are now connected to database "bookstore" as user "student".
+bookstore=# GRANT USAGE ON SCHEMA bookstore TO employee, buyer;
+GRANT
+bookstore=# GRANT SELECT ON catalog_v TO employee, buyer;
+GRANT
+bookstore=# \i security.sql
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+bookstore=# GRANT EXECUTE ON FUNCTION add_author(text, text, text) TO employee;
+GRANT
+bookstore=# GRANT EXECUTE ON FUNCTION add_book(text, integer[]) TO employee;
+GRANT
+bookstore=# GRANT EXECUTE ON FUNCTION buy_book(integer) TO buyer;
+GRANT
+bookstore=# GRANT EXECUTE ON FUNCTION get_catalog(text, text, boolean) TO buyer, employee;
+GRANT
+bookstore=# 

@@ -4,7 +4,7 @@ AS $$
 DECLARE
     v_diff integer;
 BEGIN
-    v_diff := OLD.onhand_qty - NEW.onhand_qty;
+    v_diff := NEW.onhand_qty - OLD.onhand_qty;
     IF v_diff = 0 THEN
         RETURN NEW;
     END IF;
